@@ -13,3 +13,9 @@ Daily: 1 peerco-free tips post at 10:00 AM PT + 1 peerco post at 4:00 PM PT, sch
 
 ## Content rules
 See project memory tiktok-content.md + marketing.md. Tips: 5 tips from ONE credible source, surprising + actionable, peerco-free, his photo first + last, varied backgrounds, safe zone. peerco posts: hard-sell but truthful, no percentages, say "I built this" when listed among tools.
+
+## Content rules added Dec 8 (founder feedback)
+- Tips: mine data/kb (getpeerco/peerco) first; one source, jaw-dropping + do-tonight actionable, attributed.
+- Ranked lists count DOWN: #5 first, #1 (peerco) on the last list slide, then CTA slide.
+- Posts with the "Your brand" toggle cannot be edited or deleted on Studio web (app only). Double-check before scheduling.
+- Hook/format rules: docs/playbooks/short-form-video.md SF-12..18.
