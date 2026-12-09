@@ -7,7 +7,7 @@ function db(){return new Promise((res,rej)=>{const q=indexedDB.open('pc',1);q.on
 async function save(id,v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('slides','readwrite');t.objectStore('slides').put(v,id);t.oncomplete=res;t.onerror=rej})}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function wrap(c,t,maxw){const out=[];for(const para of t.split('\n')){let cur='';for(const w of para.split(' ')){const s=cur?cur+' '+w:w;if(c.measureText(s).width<=maxw)cur=s;else{if(cur)out.push(cur);cur=w}}out.push(cur)}return out}
-function layout(c,msgs){c.font='44px '+F;const L=[];for(const m of msgs){const lines=wrap(c,m.t,620);const w=Math.max(...lines.map(l=>c.measureText(l).width))+56;const h=lines.length*56+34;L.push({...m,lines,w,h})}return L}
+function layout(c,msgs){c.font='54px '+F;const L=[];for(const m of msgs){const lines=wrap(c,m.t,700);const w=Math.max(...lines.map(l=>c.measureText(l).width))+56;const h=lines.length*66+40;L.push({...m,lines,w,h})}return L}
 function header(c,o){c.fillStyle='#F6F6F6';c.fillRect(0,0,W,330);c.fillStyle='#D1D1D6';c.fillRect(0,330,W,2);
  // status bar
  c.fillStyle='#000';c.font='600 40px '+F;c.textAlign='left';c.fillText(o.clock||'11:47',90,95);
@@ -19,7 +19,7 @@ function header(c,o){c.fillStyle='#F6F6F6';c.fillRect(0,0,W,330);c.fillStyle='#D
  c.fillStyle='#000';c.font='500 34px '+F;c.fillText((o.name||'peerco')+' ›',W/2,305);
  c.textAlign='left'}
 function bubble(c,b,y,alpha){c.globalAlpha=alpha;const x=b.me?W-40-b.w:40;c.fillStyle=b.me?'#0A84FF':'#E9E9EB';rr(c,x,y,b.w,b.h,42);c.fill();
- c.fillStyle=b.me?'#fff':'#000';c.font='44px '+F;b.lines.forEach((l,i)=>c.fillText(l,x+28,y+60+i*56));c.globalAlpha=1}
+ c.fillStyle=b.me?'#fff':'#000';c.font='54px '+F;b.lines.forEach((l,i)=>c.fillText(l,x+30,y+70+i*66));c.globalAlpha=1}
 function typing(c,y,t){const x=40;c.fillStyle='#E9E9EB';rr(c,x,y,170,98,49);c.fill();for(let i=0;i<3;i++){const a=0.35+0.65*Math.max(0,Math.sin(t*6-i*0.9));c.fillStyle=`rgba(142,142,147,${a})`;c.beginPath();c.arc(x+48+i*37,y+49,13,0,7);c.fill()}}
 function plan(o,L){let t=0.6;const ev=[];for(const b of L){if(!b.me){ev.push({b,typeAt:t,at:t+(b.typing??o.typing??1.1)});t+= (b.typing??o.typing??1.1)}else ev.push({b,at:t});t+=(b.gap??o.gap??1.5)}return{ev,end:t+(o.hold??2.5)}}
 function draw(c,o,L,P,t){c.fillStyle='#fff';c.fillRect(0,0,W,H);
