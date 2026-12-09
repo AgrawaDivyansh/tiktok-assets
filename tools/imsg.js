@@ -25,7 +25,7 @@ function plan(o,L){let t=0.6;const ev=[];for(const b of L){if(!b.me){ev.push({b,
 function draw(c,o,L,P,t){c.fillStyle='#fff';c.fillRect(0,0,W,H);
  const vis=P.ev.filter(e=>t>=e.at);let typ=P.ev.find(e=>e.typeAt!==undefined&&t>=e.typeAt&&t<e.at);
  // stack from bottom
- let total=vis.reduce((s,e)=>s+e.b.h+14,0)+(typ?112:0);let y=Math.min(380,H-500-total);
+ let total=vis.reduce((s,e)=>s+e.b.h+14,0)+(typ?112:0)+(o.dateLine?60:0);let y=Math.min(380,H-500-total);
  header(c,o);c.save();c.beginPath();c.rect(0,332,W,H-332);c.clip();
  if(o.dateLine){c.fillStyle='#8E8E93';c.font='500 30px '+F;c.textAlign='center';c.fillText(o.dateLine,W/2,y+20);c.textAlign='left';y+=60}
  for(const e of vis){const a=Math.min(1,(t-e.at)/0.12);bubble(c,e.b,y+(1-a)*20,a);y+=e.b.h+14}
