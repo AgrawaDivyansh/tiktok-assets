@@ -25,14 +25,14 @@ function plan(o,L){let t=0.6;const ev=[];for(const b of L){if(!b.me){ev.push({b,
 function draw(c,o,L,P,t){c.fillStyle='#fff';c.fillRect(0,0,W,H);
  const vis=P.ev.filter(e=>t>=e.at);let typ=P.ev.find(e=>e.typeAt!==undefined&&t>=e.typeAt&&t<e.at);
  // stack from bottom
- let total=vis.reduce((s,e)=>s+e.b.h+14,0)+(typ?112:0);let y=Math.min(380,H-300-total);
+ let total=vis.reduce((s,e)=>s+e.b.h+14,0)+(typ?112:0);let y=Math.min(380,H-500-total);
  header(c,o);c.save();c.beginPath();c.rect(0,332,W,H-332);c.clip();
  if(o.dateLine){c.fillStyle='#8E8E93';c.font='500 30px '+F;c.textAlign='center';c.fillText(o.dateLine,W/2,y+20);c.textAlign='left';y+=60}
  for(const e of vis){const a=Math.min(1,(t-e.at)/0.12);bubble(c,e.b,y+(1-a)*20,a);y+=e.b.h+14}
  if(typ)typing(c,y,t);c.restore();
- if(o.label){c.font='600 34px '+F;const w=c.measureText(o.label).width+40;c.fillStyle='rgba(0,0,0,.55)';rr(c,W-w-30,H-420,w,58,29);c.fill();c.fillStyle='#fff';c.fillText(o.label,W-w-10,H-380)}
+ if(o.label){c.font='600 34px '+F;const w=c.measureText(o.label).width+40;c.fillStyle='rgba(0,0,0,.55)';rr(c,W-w-40,150,w,58,29);c.fill();c.fillStyle='#fff';c.fillText(o.label,W-w-20,190)}
  // composer bar
- c.fillStyle='#fff';c.fillRect(0,H-250,W,250);c.strokeStyle='#D1D1D6';c.lineWidth=3;rr(c,150,H-215,880,86,43);c.stroke();c.fillStyle='#C7C7CC';c.font='38px '+F;c.fillText('iMessage',190,H-158)}
+ c.fillStyle='#fff';c.fillRect(0,H-470,W,470);c.strokeStyle='#D1D1D6';c.lineWidth=3;rr(c,150,H-450,880,86,43);c.stroke();c.fillStyle='#C7C7CC';c.font='38px '+F;c.fillText('iMessage',190,H-393);c.strokeStyle='#8E8E93';c.lineWidth=5;c.beginPath();c.moveTo(70,H-407);c.lineTo(110,H-407);c.moveTo(90,H-427);c.lineTo(90,H-387);c.stroke()}
 async function make(id,o){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const L=layout(c,o.msgs);const P=plan(o,L);
  if(o.preview){cv.style.cssText='position:fixed;top:0;left:0;height:100vh;z-index:9;background:#fff';document.body.appendChild(cv)}
  const vs=cv.captureStream(30);const ac=new AudioContext();const osc=ac.createConstantSource();const g=ac.createGain();g.gain.value=0;osc.connect(g);const dst=ac.createMediaStreamDestination();g.connect(dst);osc.start();
