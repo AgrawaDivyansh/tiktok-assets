@@ -7,3 +7,5 @@
 | me-glasses.jpg | glasses + lanyard selfie | top (cy~470), face big | Ivy-Plus (older); end slide Dec 9 4pm |
 | me-un-crop.jpg / me-un-916.jpg | speaking at UN-style conference, LITHUANIA placard (others cropped out; 9:16 has blurred top for text) | top blurred band (cy~400) | unused: strong credibility hook |
 Low-res source (810x395): use me-un-916 only as hook/background, not full-bleed close-ups.
+| me-boat-916.jpg | Honolulu boat, striped shirt + sunglasses (friend cropped out; friend's arm on shoulder still visible) | LOW (cy~1450, over shirt) | unused |
+| me-beach-916.jpg | Baker Beach, Golden Gate behind, profile view | TOP sky (cy~400) | unused: Bay Area/Stanford vibe |
